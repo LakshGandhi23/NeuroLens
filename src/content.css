@@ -1,0 +1,626 @@
+/* NeuroLens Injected Webpage Styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.cdnfonts.com/css/opendyslexic');
+
+/* Dyslexia Mode */
+body.neurolens-dyslexia-mode,
+body.neurolens-dyslexia-mode * {
+  font-family: 'OpenDyslexic', sans-serif !important;
+  line-height: 1.8 !important;
+  letter-spacing: 0.1em !important;
+  word-spacing: 0.2em !important;
+}
+
+/* Focus Mode */
+body.neurolens-focus-mode aside,
+body.neurolens-focus-mode .sidebar,
+body.neurolens-focus-mode .ad,
+body.neurolens-focus-mode .ads,
+body.neurolens-focus-mode .advertisement,
+body.neurolens-focus-mode iframe,
+body.neurolens-focus-mode .popup,
+body.neurolens-focus-mode .modal,
+body.neurolens-focus-mode .newsletter {
+  display: none !important;
+}
+
+/* Sensory Safe Mode */
+body.neurolens-sensory-mode {
+  filter: brightness(0.92) contrast(0.95) saturate(0.75) !important;
+  background-color: #f6f3eb !important;
+}
+body.neurolens-sensory-mode * {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* High Contrast Mode */
+body.neurolens-high-contrast {
+  filter: invert(1) hue-rotate(180deg) !important;
+  background-color: #0d0d0d !important;
+}
+
+/* Bionic Reading Mode */
+.neurolens-bionic-text {
+  font-weight: 700;
+  color: inherit;
+}
+
+/* Reading Ruler - Futristic Indigo Focus Layer */
+.neurolens-reading-ruler {
+  position: fixed;
+  left: 0;
+  width: 100vw;
+  height: 48px;
+  background: linear-gradient(
+    to bottom,
+    rgba(99, 102, 241, 0.03) 0%,
+    rgba(99, 102, 241, 0.12) 50%,
+    rgba(99, 102, 241, 0.03) 100%
+  );
+  pointer-events: none;
+  z-index: 2147483647;
+  transform: translateY(-50%);
+  border-top: 1px solid rgba(99, 102, 241, 0.35);
+  border-bottom: 1px solid rgba(99, 102, 241, 0.35);
+  box-shadow: 
+    0 0 15px rgba(99, 102, 241, 0.15),
+    inset 0 0 8px rgba(99, 102, 241, 0.05);
+}
+
+/* Base resets & custom fonts for injected components */
+.neurolens-adhd-container,
+.neurolens-chat-widget,
+.neurolens-tooltip,
+.neurolens-tts-btn {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif !important;
+  box-sizing: border-box !important;
+}
+
+/* Scrollbars for injected components */
+.neurolens-chat-messages::-webkit-scrollbar,
+.neurolens-adhd-container .nl-summary::-webkit-scrollbar {
+  width: 5px;
+}
+.neurolens-chat-messages::-webkit-scrollbar-track,
+.neurolens-adhd-container .nl-summary::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+.neurolens-chat-messages::-webkit-scrollbar-thumb,
+.neurolens-adhd-container .nl-summary::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 99px;
+}
+.neurolens-chat-messages::-webkit-scrollbar-thumb:hover,
+.neurolens-adhd-container .nl-summary::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ADHD Container - Dashboard Styling */
+.neurolens-adhd-container {
+  all: initial;
+  display: block;
+  position: relative;
+  z-index: 2147483640;
+  padding: 0px 24px;
+  max-width: 960px;
+  margin: 24px auto;
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif !important;
+}
+
+.neurolens-adhd-container .nl-glass {
+  background: rgba(13, 18, 30, 0.95);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 20px;
+  padding: 26px;
+  color: #e2e8f0;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.neurolens-adhd-container .nl-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding-bottom: 14px;
+}
+
+.neurolens-adhd-container .nl-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0;
+  color: #fff;
+  background: linear-gradient(135deg, #a78bfa 0%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.neurolens-adhd-container .nl-collapse-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.neurolens-adhd-container .nl-collapse-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.neurolens-adhd-container .nl-content-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+}
+@media (max-width: 768px) {
+  .neurolens-adhd-container .nl-content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.neurolens-adhd-container .nl-loading {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.neurolens-adhd-container .nl-loading-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px border-indigo-500/20;
+  border-top: 2px solid #818cf8;
+  border-radius: 50%;
+  animation: nl-spin 0.8s linear infinite;
+}
+
+.neurolens-adhd-container .nl-summary {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  padding: 16px;
+  border-radius: 12px;
+  overflow-y: auto;
+  max-height: 200px;
+}
+
+.neurolens-adhd-container .nl-subtitle {
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: #a78bfa;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.neurolens-adhd-container .nl-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+  max-height: 200px;
+}
+
+.neurolens-adhd-container .nl-checklist li {
+  background: rgba(255, 255, 255, 0.02);
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  transition: all 0.2s ease;
+}
+
+.neurolens-adhd-container .nl-checklist li:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.neurolens-adhd-container .nl-checklist input[type="checkbox"] {
+  margin-top: 3px;
+  width: 15px;
+  height: 15px;
+  accent-color: #818cf8;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ADHD Container - Collapsed State Pill */
+.neurolens-adhd-collapsed {
+  position: fixed;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(13, 18, 30, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(129, 140, 248, 0.3);
+  padding: 8px 16px;
+  border-radius: 30px;
+  color: #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  z-index: 2147483640;
+  box-shadow: 
+    0 10px 25px rgba(0, 0, 0, 0.4),
+    0 0 10px rgba(129, 140, 248, 0.15);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.neurolens-adhd-collapsed:hover {
+  transform: translateX(-50%) scale(1.04);
+  border-color: rgba(129, 140, 248, 0.6);
+  box-shadow: 
+    0 12px 30px rgba(0, 0, 0, 0.5),
+    0 0 15px rgba(129, 140, 248, 0.3);
+}
+
+/* Context Tooltip - Sci-fi Dark Cards */
+.neurolens-tooltip {
+  all: initial;
+  position: absolute;
+  z-index: 2147483645;
+  background: rgba(9, 11, 20, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  color: #e2e8f0;
+  padding: 16px;
+  border-radius: 14px;
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif !important;
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: 
+    0 15px 30px -5px rgba(0, 0, 0, 0.6),
+    0 0 15px rgba(99, 102, 241, 0.15);
+  max-width: 310px;
+  animation: nl-tooltip-fade 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.neurolens-tooltip .nl-tooltip-title {
+  color: #6366f1;
+  font-weight: 800;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 6px;
+}
+
+.neurolens-tooltip p {
+  margin: 0;
+  color: #cbd5e1;
+}
+
+.neurolens-tooltip .nl-loading {
+  font-style: italic;
+  color: #64748b;
+}
+
+/* Floating Audio / Text Action Button */
+.neurolens-tts-btn {
+  all: initial;
+  position: absolute;
+  z-index: 2147483642;
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  color: white;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 
+    0 8px 20px rgba(99, 102, 241, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 16px;
+  animation: nl-scale-up 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.neurolens-tts-btn:hover {
+  transform: scale(1.1) translateY(-2px);
+  box-shadow: 
+    0 12px 24px rgba(99, 102, 241, 0.55),
+    0 0 8px rgba(255, 255, 255, 0.2);
+}
+
+.neurolens-tts-btn:active {
+  transform: scale(0.95);
+}
+
+/* AI Chat Widget UI */
+.neurolens-chat-widget {
+  all: initial;
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 370px;
+  height: 520px;
+  background: rgba(13, 17, 28, 0.94);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  z-index: 2147483646;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 
+    0 30px 60px -15px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif !important;
+  overflow: hidden;
+  animation: nl-chat-slide 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.neurolens-chat-header {
+  background: rgba(19, 25, 41, 0.95);
+  padding: 16px 20px;
+  color: #fff;
+  font-weight: 800;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+.neurolens-chat-header .nl-title-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.neurolens-chat-header button {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 16px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  line-height: 1;
+}
+
+.neurolens-chat-header button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.neurolens-chat-messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.05) 0%, transparent 60%);
+}
+
+.neurolens-chat-msg {
+  padding: 12px 16px;
+  border-radius: 14px;
+  max-width: 82%;
+  font-size: 13px;
+  line-height: 1.5;
+  word-wrap: break-word;
+  animation: nl-message-fade 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.1) forwards;
+}
+
+.neurolens-chat-msg.user {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.2);
+}
+
+.neurolens-chat-msg.ai {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+/* AI Markdown formatting overrides */
+.neurolens-chat-msg.ai ul,
+.neurolens-chat-msg.ai ol {
+  margin: 8px 0;
+  padding-left: 20px !important;
+}
+
+.neurolens-chat-msg.ai ul {
+  list-style-type: disc !important;
+}
+
+.neurolens-chat-msg.ai ol {
+  list-style-type: decimal !important;
+}
+
+.neurolens-chat-msg.ai li {
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: #cbd5e1;
+  display: list-item !important;
+}
+
+.neurolens-chat-msg.ai li:last-child {
+  margin-bottom: 0;
+}
+
+.neurolens-chat-msg.ai strong {
+  font-weight: 700;
+  color: #fff;
+}
+
+.neurolens-chat-msg.ai code {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 11.5px;
+  color: #f472b6;
+}
+
+.neurolens-chat-msg.ai pre {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  padding: 10px 14px;
+  border-radius: 10px;
+  overflow-x: auto;
+  margin: 10px 0;
+}
+
+.neurolens-chat-msg.ai pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #e2e8f0;
+  font-size: 11px;
+}
+
+/* Chat Input Bar */
+.neurolens-chat-input-container {
+  display: flex;
+  padding: 16px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(10, 14, 23, 0.95);
+  gap: 10px;
+}
+
+.neurolens-chat-input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 12px;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.neurolens-chat-input:focus {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(99, 102, 241, 0.4);
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.1);
+}
+
+.neurolens-chat-send {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 18px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+  font-family: inherit;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+  transition: all 0.2s ease;
+}
+
+.neurolens-chat-send:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+}
+
+.neurolens-chat-send:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.neurolens-chat-send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Animations */
+@keyframes nl-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes nl-chat-slide {
+  from {
+    transform: translateY(30px) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes nl-message-fade {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes nl-tooltip-fade {
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(10px);
+    opacity: 1;
+  }
+}
+
+@keyframes nl-scale-up {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
